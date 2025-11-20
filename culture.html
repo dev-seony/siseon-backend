@@ -1,201 +1,201 @@
 <!DOCTYPE html>
 <html lang="ko">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>문화생활 · 모임</title>
-    <link rel="stylesheet" href="CSS/global.css" />
-    <link rel="stylesheet" href="CSS/nav.css" />
-    <link rel="stylesheet" href="CSS/search.css" />
-    <link rel="stylesheet" href="CSS/sections.css" />
-  </head>
 
-  <body id="setting">
-    <!-- 상단 네비(얇은 라인 + sticky) -->
-    <header class="location-top">
-      <nav class="wrap nav">
-        <a href="/home.html"
-          ><img src="img/siseon_letter.png" alt="시선 로고" class="brand-logo"
-        /></a>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>문화생활 · 모임</title>
+  <link rel="stylesheet" href="CSS/global.css" />
+  <link rel="stylesheet" href="CSS/nav.css" />
+  <link rel="stylesheet" href="CSS/search.css" />
+  <link rel="stylesheet" href="CSS/sections.css" />
+</head>
 
-        <ul class="menu">
-          <li><a href="/home.html">홈</a></li>
-          <li><a href="/reco.html">추천</a></li>
-          <li><a href="/culture.html" aria-current="page">문화생활</a></li>
-          <li><a href="/community.html">소통</a></li>
-          <li><a href="/notice.html">공지사항</a></li>
-          <li><a href="/mypage.html">내정보</a></li>
-        </ul>
-        <!-- 로그인/회원가입 버튼 -->
-        <div class="auth">
-          <a class="btn" href="/login.html">로그인</a>
-          <a class="btn" href="/signup.html">회원가입</a>
-        </div>
-      </nav>
-    </header>
+<body id="setting">
+  <!-- 상단 네비(얇은 라인 + sticky) -->
+  <header class="location-top">
+    <nav class="wrap nav">
+      <a href="/home.html"><img src="img/logo_last.png" alt="시선 로고" class="brand-logo" /></a>
 
-    <!-- 검색 -->
-    <div class="searchline">
-      <!-- 지역 -->
-      <select
-        class="region-select"
-        style="background: #30353b; color: #fff; border: 1px solid #333"
-      >
-        <option value="지역">지역 ▾</option>
-        <option value="서울">서울</option>
-        <option value="경기">경기</option>
-        <option value="인천">인천</option>
-        <option value="대전">대전</option>
-        <option value="대구">대구</option>
-        <option value="부산">부산</option>
-        <option value="광주">광주</option>
-        <option value="울산">울산</option>
-      </select>
-
-      <!-- 카테고리 + 검색어(둥근 테두리 하나로 묶음) -->
-      <div class="searchbox">
-        <select class="category-select">
-          <option value="전체">문화생활 ▾</option>
-          <option value="미술관">미술관</option>
-          <option value="박물관">박물관</option>
-          <option value="공연">공연</option>
-          <option value="영화">영화</option>
-          <option value="전시">전시</option>
-          <option value="축제">축제</option>
-          <option value="기타">기타</option>
-        </select>
-        <input id="search" type="text" placeholder="검색어를 입력하세요" />
+      <ul class="menu">
+        <li><a href="/home.html">홈</a></li>
+        <li><a href="/reco.html">추천</a></li>
+        <li><a href="/culture.html" aria-current="page">문화생활</a></li>
+        <li><a href="/community.html">소통</a></li>
+        <li><a href="/notice.html">공지사항</a></li>
+        <li><a href="/mypage.html">내정보</a></li>
+      </ul>
+      <!-- 로그인/회원가입 버튼 -->
+      <div class="auth" id="auth-status">
+        <a class="btn" href="/login.html">로그인</a>
+        <a class="btn" href="/signup.html">회원가입</a>
       </div>
+    </nav>
+  </header>
 
-      <!-- 전송 -->
-      <button id="search-button" class="go" aria-label="검색">➔</button>
+  <!-- 검색 -->
+  <div class="searchline">
+    <!-- 지역 -->
+    <select class="region-select" style="background: #30353b; color: #fff; border: 1px solid #333">
+      <option value="지역">지역 ▾</option>
+      <option value="서울">서울</option>
+      <option value="경기">경기</option>
+      <option value="인천">인천</option>
+      <option value="대전">대전</option>
+      <option value="대구">대구</option>
+      <option value="부산">부산</option>
+      <option value="광주">광주</option>
+      <option value="울산">울산</option>
+    </select>
+
+    <!-- 카테고리 + 검색어(둥근 테두리 하나로 묶음) -->
+    <div class="searchbox">
+      <select class="category-select">
+        <option value="전체">문화생활 ▾</option>
+        <option value="미술관">미술관</option>
+        <option value="박물관">박물관</option>
+        <option value="공연">공연</option>
+        <option value="영화">영화</option>
+        <option value="전시">전시</option>
+        <option value="축제">축제</option>
+        <option value="기타">기타</option>
+      </select>
+      <input id="search" type="text" placeholder="검색어를 입력하세요" />
     </div>
 
-    <main class="wrap">
-      <!-- 관심사: 기본 회색, 클릭 시 노란색 -->
-      <section class="section">
-        <div class="interest-grid" aria-label="관심사 선택">
-          <!-- 1줄 -->
-          <button class="interest">
-            <img src="img/icon-museum.svg" alt="" /><span>박물관</span>
-          </button>
-          <button class="interest">
-            <img src="img/icon-book.svg" alt="" /><span>독서</span>
-          </button>
-          <button class="interest">
-            <img src="img/icon-festival.svg" alt="" /><span>신나는</span>
-          </button>
-          <button class="interest">
-            <img src="img/icon-fitness.svg" alt="" /><span>운동</span>
-          </button>
-          <button class="interest">
-            <img src="img/icon-gallery.svg" alt="" /><span>미술관</span>
-          </button>
-          <button class="interest">
-            <img src="img/icon-movie.svg" alt="" /><span>영화</span>
-          </button>
-          <!-- 2줄 -->
-          <button class="interest">
-            <img src="img/icon-museum.svg" alt="" /><span>박물관</span>
-          </button>
-          <button class="interest">
-            <img src="img/icon-book.svg" alt="" /><span>독서</span>
-          </button>
-          <button class="interest">
-            <img src="img/icon-festival.svg" alt="" /><span>신나는</span>
-          </button>
-          <button class="interest">
-            <img src="img/icon-fitness.svg" alt="" /><span>운동</span>
-          </button>
-          <button class="interest">
-            <img src="img/icon-gallery.svg" alt="" /><span>미술관</span>
-          </button>
-          <button class="interest">
-            <img src="img/icon-movie.svg" alt="" /><span>영화</span>
-          </button>
-        </div>
-      </section>
+    <!-- 전송 -->
+    <button id="search-button" class="go" aria-label="검색">➔</button>
+  </div>
 
-      <!-- 내 주변 문화생활: 제목 제거, 카드 타이틀은 이미지 안쪽 -->
-      <section class="section">
-        <div class="grid">
-          <article class="event-card">
+  <main class="wrap">
+    <!-- 관심사: 기본 회색, 클릭 시 노란색 -->
+    <section class="section">
+      <div class="interest-grid" aria-label="관심사 선택">
+        <!-- 1줄 -->
+        <button class="interest">
+          <img src="img/icon-museum.svg" alt="" /><span>박물관</span>
+        </button>
+        <button class="interest">
+          <img src="img/icon-book.svg" alt="" /><span>독서</span>
+        </button>
+        <button class="interest">
+          <img src="img/icon-festival.svg" alt="" /><span>신나는</span>
+        </button>
+        <button class="interest">
+          <img src="img/icon-fitness.svg" alt="" /><span>운동</span>
+        </button>
+        <button class="interest">
+          <img src="img/icon-gallery.svg" alt="" /><span>미술관</span>
+        </button>
+        <button class="interest">
+          <img src="img/icon-movie.svg" alt="" /><span>영화</span>
+        </button>
+        <!-- 2줄 -->
+        <button class="interest">
+          <img src="img/icon-museum.svg" alt="" /><span>박물관</span>
+        </button>
+        <button class="interest">
+          <img src="img/icon-book.svg" alt="" /><span>독서</span>
+        </button>
+        <button class="interest">
+          <img src="img/icon-festival.svg" alt="" /><span>신나는</span>
+        </button>
+        <button class="interest">
+          <img src="img/icon-fitness.svg" alt="" /><span>운동</span>
+        </button>
+        <button class="interest">
+          <img src="img/icon-gallery.svg" alt="" /><span>미술관</span>
+        </button>
+        <button class="interest">
+          <img src="img/icon-movie.svg" alt="" /><span>영화</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 내 주변 문화생활: 제목 제거, 카드 타이틀은 이미지 안쪽 -->
+    <section class="section">
+      <div class="grid">
+        <article class="event-card">
+          <a href="culture_description.html">
             <img src="img//event-museum.png" alt="대구 간송 미술관 전시" />
             <div class="event-title">대구 간송 미술관 전시</div>
-          </article>
-          <article class="event-card">
-            <img src="img/event-museum.png" alt="대구 간송 미술관 전시" />
-            <div class="event-title">대구 간송 미술관 전시</div>
-          </article>
-          <article class="event-card">
-            <img src="img/event-museum.png" alt="대구 간송 미술관 전시" />
-            <div class="event-title">대구 간송 미술관 전시</div>
-          </article>
-          <article class="event-card">
-            <img src="img/event-museum.png" alt="대구 간송 미술관 전시" />
-            <div class="event-title">대구 간송 미술관 전시</div>
-          </article>
-          <article class="event-card">
-            <img src="img/event-museum.png" alt="대구 간송 미술관 전시" />
-            <div class="event-title">대구 간송 미술관 전시</div>
-          </article>
-          <article class="event-card">
-            <img src="img/event-museum.png" alt="대구 간송 미술관 전시" />
-            <div class="event-title">대구 간송 미술관 전시</div>
-          </article>
-        </div>
-      </section>
+          </a>
+        </article>
+        <article class="event-card">
+          <img src="img/event-museum.png" alt="대구 간송 미술관 전시" />
+          <div class="event-title">대구 간송 미술관 전시</div>
+        </article>
+        <article class="event-card">
+          <img src="img/event-museum.png" alt="대구 간송 미술관 전시" />
+          <div class="event-title">대구 간송 미술관 전시</div>
+        </article>
+        <article class="event-card">
+          <img src="img/event-museum.png" alt="대구 간송 미술관 전시" />
+          <div class="event-title">대구 간송 미술관 전시</div>
+        </article>
+        <article class="event-card">
+          <img src="img/event-museum.png" alt="대구 간송 미술관 전시" />
+          <div class="event-title">대구 간송 미술관 전시</div>
+        </article>
+        <article class="event-card">
+          <img src="img/event-museum.png" alt="대구 간송 미술관 전시" />
+          <div class="event-title">대구 간송 미술관 전시</div>
+        </article>
+      </div>
+    </section>
 
-      <!-- 인기 모임: 제목 굵고 크게, 2 x 2 -->
-      <section class="section">
-        <h2 class="section-title">인기 문화생활</h2>
-        <div class="popular">
-          <article class="pop-card">
-            <div class="pop-title">강원도 기차 여행 모임</div>
-            <div class="muted">
-              강원도 기차 여행으로 함께 여행<br />창문으로 바다 보면서 여행할 수
-              있어요
-            </div>
-          </article>
-          <article class="pop-card">
-            <div class="pop-title">강원도 기차 여행 모임</div>
-            <div class="muted">
-              강원도 기차 여행으로 함께 여행<br />창문으로 바다 보면서 여행할 수
-              있어요
-            </div>
-          </article>
-          <article class="pop-card">
-            <div class="pop-title">강원도 기차 여행 모임</div>
-            <div class="muted">
-              강원도 기차 여행으로 함께 여행<br />창문으로 바다 보면서 여행할 수
-              있어요
-            </div>
-          </article>
-          <article class="pop-card">
-            <div class="pop-title">강원도 기차 여행 모임</div>
-            <div class="muted">
-              강원도 기차 여행으로 함께 여행<br />창문으로 바다 보면서 여행할 수
-              있어요
-            </div>
-          </article>
-        </div>
-      </section>
+    <!-- 인기 모임: 제목 굵고 크게, 2 x 2 -->
+    <section class="section">
+      <h2 class="section-title">인기 모임</h2>
+      <div class="popular">
+        <article class="pop-card">
+          <div class="pop-title">강원도 기차 여행 모임</div>
+          <div class="muted">
+            강원도 기차 여행으로 함께 여행<br />창문으로 바다 보면서 여행할 수
+            있어요
+          </div>
+        </article>
+        <article class="pop-card">
+          <div class="pop-title">강원도 기차 여행 모임</div>
+          <div class="muted">
+            강원도 기차 여행으로 함께 여행<br />창문으로 바다 보면서 여행할 수
+            있어요
+          </div>
+        </article>
+        <article class="pop-card">
+          <div class="pop-title">강원도 기차 여행 모임</div>
+          <div class="muted">
+            강원도 기차 여행으로 함께 여행<br />창문으로 바다 보면서 여행할 수
+            있어요
+          </div>
+        </article>
+        <article class="pop-card">
+          <div class="pop-title">강원도 기차 여행 모임</div>
+          <div class="muted">
+            강원도 기차 여행으로 함께 여행<br />창문으로 바다 보면서 여행할 수
+            있어요
+          </div>
+        </article>
+      </div>
+    </section>
 
-      <!-- CTA -->
-      <section class="cta">
-        <h3>마음에 드는 모임이 없나요?</h3>
-        <p class="muted">나에게 알맞는 매칭 하기를 눌러보세요!</p>
-        <a href="#" class="btn cta-btn">매칭 하기</a>
-      </section>
-    </main>
+    <!-- CTA -->
+    <section class="cta">
+      <h3>마음에 드는 모임이 없나요?</h3>
+      <p class="muted">나에게 알맞는 매칭 하기를 눌러보세요!</p>
+      <a href="#" class="btn cta-btn">매칭 하기</a>
+    </section>
+  </main>
 
-    <!-- 클릭 시 노란색 토글 -->
-    <script>
-      document.querySelectorAll(".interest").forEach((btn) => {
-        btn.addEventListener("click", () =>
-          btn.classList.toggle("is-selected")
-        );
-      });
-    </script>
-  </body>
+  <!-- 클릭 시 노란색 토글 -->
+  <script>
+    document.querySelectorAll(".interest").forEach((btn) => {
+      btn.addEventListener("click", () =>
+        btn.classList.toggle("is-selected")
+      );
+    });
+  </script>
+  <script src="/JS/nav-auth.js"></script>
+</body>
+
 </html>

@@ -79,6 +79,7 @@
       .auth {
         display: flex;
         gap: 10px;
+        align-items: center;
       }
 
       .btn {
@@ -87,6 +88,28 @@
         padding: 8px 25px;
         border-radius: 20px;
         text-decoration: none;
+        font-size: 12px;
+      }
+
+      .auth-text {
+        font-size: 14px;
+        font-weight: 600;
+        color: #ffd700;
+      }
+
+      .btn-link {
+        color: #fff;
+        text-decoration: underline;
+        font-size: 12px;
+      }
+
+      .btn-logout {
+        background: transparent;
+        border: 1px solid #ffd700;
+        color: #ffd700;
+        padding: 6px 18px;
+        border-radius: 20px;
+        cursor: pointer;
         font-size: 12px;
       }
 
@@ -329,11 +352,20 @@
         z-index: 1000;
       }
 
+      .chatbot-fixed {
+        cursor: pointer;
+        transition: transform 0.2s ease;
+      }
+      
+      .chatbot-fixed:hover {
+        transform: scale(1.05);
+      }
+      
       .chatbot-fixed img {
         width: 140px;
         height: auto;
         filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.12));
-        cursor: pointer;
+        pointer-events: none;
       }
 
       /* functions */
@@ -496,11 +528,8 @@
     <section class="page" id="hero">
       <header class="location-top">
         <nav class="wrap nav">
-          <a href="/home.html"
-            ><img
-              src="img/siseon_letter.png"
-              alt="시선 로고"
-              class="brand-logo"
+          <a href="home.html"
+            ><img src="./img/logo_last.png" alt="서비스 로고" class="brand-logo"
           /></a>
 
           <ul class="menu">
@@ -511,7 +540,7 @@
             <li><a href="/notice.html">공지사항</a></li>
             <li><a href="/mypage.html">내정보</a></li>
           </ul>
-          <div class="auth">
+          <div class="auth" id="auth-status">
             <a class="btn" href="/login.html">로그인</a>
             <a class="btn" href="/signup.html">회원가입</a>
           </div>
@@ -787,25 +816,46 @@
     </section>
 
     <!-- 챗봇: 모든 화면에서 우측 상단 고정 -->
-    <div class="chatbot-fixed">
+    <div class="chatbot-fixed" id="chatbot-trigger">
       <img src="img/AI_chat.png" alt="AI 도우미" />
     </div>
-    <script>
-      const chatbot = document.querySelector(".chatbot-fixed");
-      const hero = document.querySelector("#hero");
-
-      function toggleChatbot() {
-        const heroRect = hero.getBoundingClientRect();
-        // hero가 화면에 보일 때는 숨김
-        if (heroRect.bottom > 0) {
-          chatbot.style.display = "none";
-        } else {
-          chatbot.style.display = "block";
-        }
+    <script src="/JS/home.js"></script>
+    
+    <!--Start of Tawk.to Script-->
+    <script type="text/javascript">
+    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+    (function(){
+    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+    s1.async=true;
+    s1.src='https://embed.tawk.to/57a72994c11fe69b0bd8fa90/default';
+    s1.charset='UTF-8';
+    s1.setAttribute('crossorigin','*');
+    s0.parentNode.insertBefore(s1,s0);
+    })();
+    
+    // 챗봇 이미지 클릭 시 채팅 위젯 열기
+    document.addEventListener('DOMContentLoaded', function() {
+      const chatbotTrigger = document.getElementById('chatbot-trigger');
+      if (chatbotTrigger) {
+        chatbotTrigger.addEventListener('click', function() {
+          // Tawk.to 위젯이 로드된 후 채팅 창 열기
+          if (typeof Tawk_API !== 'undefined') {
+            Tawk_API.maximize();
+          } else {
+            // 위젯이 아직 로드되지 않았다면 잠시 후 다시 시도
+            setTimeout(function() {
+              if (typeof Tawk_API !== 'undefined') {
+                Tawk_API.maximize();
+              }
+            }, 1000);
+          }
+        });
+        
+        // 클릭 가능하다는 것을 나타내기 위해 커서 스타일 추가
+        chatbotTrigger.style.cursor = 'pointer';
       }
-
-      window.addEventListener("scroll", toggleChatbot);
-      window.addEventListener("load", toggleChatbot);
+    });
     </script>
+    <!--End of Tawk.to Script-->
   </body>
 </html>

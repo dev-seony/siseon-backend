@@ -77,6 +77,7 @@ body {
   display: flex;
   gap: 10px;
   justify-self: end;
+  align-items: center;
 }
 .btn {
   padding: 8px 12px;
@@ -86,4 +87,29 @@ body {
   color: var(--ink);
   font-weight: 700;
   font-size: 13px;
+}
+
+/* 로그인 상태 스타일 */
+.auth-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.btn-link {
+  color: var(--muted);
+  text-decoration: underline;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.btn-logout {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
 }

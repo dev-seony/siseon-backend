@@ -1,0 +1,331 @@
+/* 전체 페이지 레이아웃 */
+.cc-page {
+  padding: 28px 0;
+  background: #fff;
+}
+
+.cc-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+}
+
+/* 왼쪽: 미술관 소개 */
+.cc-left {
+  width: 30%; /* 미술관 소개를 차지하는 너비 */
+}
+
+/* 가운데: 채팅 */
+.cc-center {
+  width: 50%; /* 채팅을 차지하는 너비 */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 오른쪽: 이벤트 정보 */
+.cc-right {
+  width: 30%; /* 이벤트 정보 차지하는 너비 */
+}
+
+/* 기타 필요한 스타일 */
+.cc-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.cc-sidecard img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.cc-quick-btn {
+  background: #e6e6e6;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  color: #555;
+}
+
+/* Left Card (Hero section) */
+.cc-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 28px;
+  background-color: #fff;
+  border-radius: 16px;
+}
+
+.cc-hero-icon {
+  width: 60%; 
+  height: auto;
+  object-fit: contain;
+  border-radius: 16px;
+margin: 0 0 40px;
+}
+
+.cc-hero-title {
+  font-size: 24px;
+  margin: 0 0 40px;
+  line-height: 1.15;
+  color: #111;
+}
+
+.cc-hero-sub {
+  color: #777;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+/* Meta info adjustment */
+.cc-meta {
+  display: flex;
+  gap: 12px;
+}
+
+.cc-meta-item {
+  font-size: 14px;
+  color: #555;
+}
+
+.cc-meta-item .cc-label {
+  font-weight: bold;
+}
+
+/* Right Card (Event info) */
+.cc-sidecard {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.cc-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 0 0 30px;
+}
+
+.cc-sidebody {
+  padding: 16px;
+}
+
+.cc-side-title {
+  font-size: 20px;
+  margin: 0 0 30px;
+}
+
+.cc-side-sub {
+  font-size: 14px;
+  color: #888;
+}
+
+.cc-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.cc-tag {
+  background: #f3f3f4;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #777;
+}
+
+.cc-ghost {
+  margin-top: 18px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: #efefef;
+  color: #444;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Chat Section Adjustments */
+.cc-chat-card {
+  background-color: #fff;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(16, 24, 40, 0.06);
+}
+
+.cc-msgwrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 340px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.cc-msg {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 14px;
+  width: 100%;
+}
+
+/* 자신 메시지 (왼쪽 정렬) */
+.cc-msg--self {
+  justify-content: flex-start;
+}
+
+/* 상대방 메시지 (오른쪽 정렬) */
+.cc-msg--other {
+  justify-content: flex-end;
+}
+
+/* 메시지 버블 공통 스타일 */
+.cc-bubble {
+  padding: 12px 20px;
+  border-radius: 20px;
+  max-width: 500px;
+  min-width: 60px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+  word-wrap: break-word;
+  word-break: break-word;
+  white-space: pre-wrap;
+  position: relative;
+}
+
+/* 자신 메시지 스타일 (왼쪽) */
+.cc-msg--self .cc-bubble {
+  background-color: #EEF2F5;
+  border-bottom-left-radius: 4px;
+}
+
+/* 상대방 메시지 스타일 (오른쪽) */
+.cc-msg--other .cc-bubble {
+  background-color: #FFD966;
+  border-bottom-right-radius: 4px;
+}
+
+/* 메시지 박스 (버블 + 시간) */
+.cc-msgbox {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 100%;
+  flex: 0 1 auto;
+}
+
+/* 시간 표시 */
+.cc-time {
+  font-size: 11px;
+  color: #999;
+  padding: 0 4px;
+}
+
+.cc-msg--self .cc-time {
+  text-align: left;
+}
+
+.cc-msg--other .cc-time {
+  text-align: right;
+}
+
+/* 아바타 (상대방 메시지에만 표시) */
+.cc-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #E0E0E0;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #666;
+}
+
+.cc-quick-btn.active {
+  background: #e0e0e0;
+}
+
+
+/* Input Bar */
+.cc-inputbar {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 999px;
+  border: 1px solid #ddd;
+  background-color: #fff;
+  margin: 20px 0 0px;
+}
+
+.cc-textarea {
+  flex: 1;
+  padding: 4px;
+  font-size: 14px;
+  border: none;
+  border-radius: 12px;
+}
+
+.cc-send-btn {
+  background: #ffd966;
+  border: 1px solid #f2c200;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.cc-input-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.cc-icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(16, 24, 40, 0.04);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* 반응형 */
+@media (max-width: 980px) {
+  .cc-container {
+    flex-direction: column;
+    padding: 0 14px;
+  }
+
+  .cc-sidecard {
+    order: 2;
+  }
+
+  .cc-left {
+    order: 1;
+  }
+
+  .cc-msgwrap {
+    max-height: 360px;
+  }
+}

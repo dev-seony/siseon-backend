@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>시선 : 공지사항 상세</title>
+    <link rel="stylesheet" href="CSS/nav.css" />
+    <link rel="stylesheet" href="CSS/notice-detail.css" />
+  </head>
+
+  <body>
+    <!-- 헤더 -->
+    <header class="location-top">
+      <nav class="wrap nav">
+        <a href="/home.html"
+          ><img src="img/logo_last.png" alt="시선 로고" class="brand-logo"
+        /></a>
+
+        <ul class="menu">
+          <li><a href="/home.html">홈</a></li>
+          <li><a href="/reco.html">추천</a></li>
+          <li><a href="/culture.html">문화생활</a></li>
+          <li><a href="/community.html">소통</a></li>
+          <li><a href="/notice.html" aria-current="page">공지사항</a></li>
+          <li><a href="/mypage.html">내정보</a></li>
+        </ul>
+        <!-- 로그인/회원가입 버튼 -->
+        <div class="auth" id="auth-status">
+          <a class="btn" href="/login.html">로그인</a>
+          <a class="btn" href="/signup.html">회원가입</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- 메인 컨텐츠 -->
+    <main class="detail-container">
+      <!-- 브레드크럼 -->
+      <div class="breadcrumb">
+        <a href="/notice.html">홈</a>
+        <span>&lt;</span>
+        <a href="/notice.html">공지사항</a>
+        <span>&lt;</span>
+        <span class="current">의료관광</span>
+      </div>
+
+      <!-- 공지사항 상세 내용 -->
+      <article class="notice-detail">
+        <h1 class="notice-title">
+          건강검 여행을 함께 시니어 의료관광 프로그램 소개
+        </h1>
+        <div class="notice-date">2025.08.05</div>
+
+        <div class="notice-content">
+          <p>건강검 여행을 함께 시니어 의료관광 프로그램을 소개합니다.</p>
+          <p>
+            "시선"에서는 시니어분들을 위한 특별한 의료관광 프로그램을
+            준비했습니다.
+          </p>
+          <p>
+            전문 의료진과 함께하는 건강검진과 더불어 치유와 휴식을 동시에 경험할
+            수 있는 프로그램입니다.
+          </p>
+          <br />
+
+          <h3>✓ 붐기 간단 체크리스트 함께 인전재산 전략</h3>
+          <h3>✓ 건강 힐링 차트 + 지역 문화 체험</h3>
+          <h3>✓ 프랜디 이용을 위한 전문 버스 운영</h3>
+          <br />
+
+          <p>이제는 즐기는, 건강도 챙기는 일상이바로의 기회</p>
+        </div>
+
+        <!-- 목록으로 버튼 -->
+        <div class="btn-container">
+          <button class="btn-back" onclick="location.href='notice.html'">
+            목록
+          </button>
+        </div>
+      </article>
+    </main>
+    <script src="/JS/nav-auth.js"></script>
+  </body>
+</html>
